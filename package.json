@@ -1,0 +1,30 @@
+{
+  "name": "task-board-automation",
+  "version": "1.0.0",
+  "description": "Task board test automation",
+  "keywords": [
+    "automation",
+    "playwright",
+    "bdd"
+  ],
+  "license": "ISC",
+  "author": "Suresh Chary Maroju",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx bddgen && npx playwright test",
+    "test:chromium": "npx bddgen && npx playwright test --project=chromium",
+    "test:firefox": "npx bddgen && npx playwright test --project=firefox",
+    "test:webkit": "npx bddgen && npx playwright test --project=webkit",
+    "generate:allure-report": "allure generate ./reports/allure-results -o ./reports/allure-report --clean",
+    "open:allure-report": "allure open ./reports/allure-report",
+    "open:playwright-report": "playwright show-report ./reports/playwright-report",
+    "test:and:report": "npm run test && npm run generate:allure-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.5.0",
+    "allure-playwright": "^3.6.0",
+    "playwright-bdd": "^8.5.0"
+  }
+}
